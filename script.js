@@ -67,17 +67,29 @@ async function addCity() {
         // 3. Create card
         const current = weather.current;
 
-        const forecast = weather.daily.time.map((date, i) => `
-            <div class="day">
-                <b>${date.slice(5)}</b>
-                <div>${weatherIcon(weather.daily.weather_code[i])}</div>
-                <div>
-                    ${Math.round(weather.daily.temperature_2m_max[i])}° /
-                    ${Math.round(weather.daily.temperature_2m_min[i])}°
-                </div>
-            </div>
-        `).join("");
+       const forecast = weather.daily.time.map((date, i) => {
 
+    const day = new Date(date + "T00:00:00")
+        .toLocaleDateString("en-US", {
+            weekday: "short"
+        });
+
+    return `
+        <div class="day">
+            <b>${day}</b>
+
+            <div>
+                ${weatherIcon(weather.daily.weather_code[i])}
+            </div>
+
+            <div>
+                ${Math.round(weather.daily.temperature_2m_max[i])}° /
+                ${Math.round(weather.daily.temperature_2m_min[i])}°
+            </div>
+        </div>
+    `;
+
+}).join("");
         cities.innerHTML += `
             <div class="card">
                 <button class="remove" onclick="this.parentElement.remove()">
