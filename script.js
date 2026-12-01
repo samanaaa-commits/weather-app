@@ -11,7 +11,7 @@ const CITY_API = "https://geocoding-api.open-meteo.com/v1/search";
 async function getCity(city) {
     const url = `${CITY_API}?name=${encodeURIComponent(city)}&count=1`;
 
-    const response = await fetch(url);
+    const response = await fetch(url, );
     const data = await response.json();
 
     if (!data.results) throw new Error("City not found");
