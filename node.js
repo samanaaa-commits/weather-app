@@ -49,7 +49,8 @@ async function RequestHandler(req, res) {
         res.end('404 - File not found');
         return;
     }
-
+    // try to read the requested file
+    try {
     const data = await fs.readFile(filePath);
 
     res.writeHead(200, {
@@ -58,6 +59,18 @@ async function RequestHandler(req, res) {
 
     res.end(data);
 }
+ // If something goes wrong while reading the file
+    catch (error) {
+
+        console.log("Error:", error.message);
+
+        res.writeHead(500, {
+            'Content-Type': 'text/plain'
+        });
+
+        res.end('500 - Internal Server Error');
+    }
+    }
 
 function AfterListening(){
     console.log("We are listening now.");
