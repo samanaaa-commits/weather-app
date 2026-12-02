@@ -7,7 +7,8 @@ const port = 6767;
 
 async function RequestHandler(req, res) {
 
-    console.log("Client is asking for:", req.url);
+   console.log("Method:", req.method);
+   console.log("URL:", req.url);
 
     let filePath;
     let contentType;
@@ -77,6 +78,6 @@ function AfterListening(){
 }
 const server = http.createServer(RequestHandler);
 
-// RequestHandler(inp1, inp2);
+
 
 server.listen(port, hostname,AfterListening);
